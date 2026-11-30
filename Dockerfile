@@ -3,7 +3,7 @@
 # The single source of the uv version: CI (ci.yaml) reads it from this line (SERBITO-294).
 # Build-time only: the sync step bind-mounts the binary, the runtime image has no uv
 # (Aikido flagged its Rust crates, SERBITO-387).
-FROM ghcr.io/astral-sh/uv:0.13.7@sha256:96f40d3904aad8d0bd010539001d36c8e2188b981e1334471a90c4a1d93bb490 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f AS uv
 
 # ---- Stage 1: Django + gunicorn (Javi MVP) ----
 # Лендинг Этапа 0 остаётся в образе (landing/) и отдаётся WhiteNoise на /.
