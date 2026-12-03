@@ -14,6 +14,10 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 
 ## [Unreleased]
 
+### Security
+- We updated the web framework and the web server behind Javi. It closes known security issues. Nothing changes for you.
+  - SR: Ažurirali smo veb-okvir i veb-server na kojima radi Javi. Time su zatvorene poznate bezbednosne ranjivosti. Za vas se ništa ne menja.
+
 ## [0.88.0] - 2026-10-22
 
 ### Changed
