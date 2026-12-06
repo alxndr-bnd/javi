@@ -14,6 +14,10 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 
 ## [Unreleased]
 
+### Security
+- Security updates: newer versions of two libraries and a fresh Python base image. Nothing changes for you.
+  - RU: Обновления безопасности: новые версии двух библиотек и свежий базовый образ Python. Для вас ничего не меняется.
+
 ## [0.89.0] - 2026-12-03
 
 ### Security

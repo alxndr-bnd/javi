@@ -10,7 +10,7 @@ FROM ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa
 # Base pinned by tag + multi-arch index digest (SERBITO-294): a re-pushed 3.14-slim can't
 # change prod without a commit; Dependabot (docker) bumps the digest. Python minor must match
 # .python-version (CI's interpreter) — config/test_dockerfile.py checks it.
-FROM python:3.14-slim@sha256:0741d101873c12ab927e6f8653feb8862b9bd58771177acb1b885b95141f91b4
+FROM python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
