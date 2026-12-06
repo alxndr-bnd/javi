@@ -14,6 +14,8 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 
 ## [Unreleased]
 
+## [0.90.0] - 2026-12-06
+
 ### Security
 - Security updates: newer versions of two libraries and a fresh Python base image. Nothing changes for you.
   - SR: Bezbednosna ažuriranja: nove verzije dve biblioteke i sveža osnovna Python slika. Za vas se ništa ne menja.
@@ -210,7 +212,8 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 - Sign-in locks after too many failed attempts. Secrets no longer appear in links or logs.
   - SR: Prijava se zaključava posle previše neuspešnih pokušaja. Tajni podaci se više ne pojavljuju u linkovima ni u logovima.
 
-[Unreleased]: https://github.com/alxndr-bnd/javi/compare/v0.89.0...HEAD
+[Unreleased]: https://github.com/alxndr-bnd/javi/compare/v0.90.0...HEAD
+[0.90.0]: https://github.com/alxndr-bnd/javi/compare/v0.89.0...v0.90.0
 [0.89.0]: https://github.com/alxndr-bnd/javi/compare/v0.88.0...v0.89.0
 [0.88.0]: https://github.com/alxndr-bnd/javi/compare/v0.87.0...v0.88.0
 [0.87.0]: https://github.com/alxndr-bnd/javi/compare/v0.86.0...v0.87.0
