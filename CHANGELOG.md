@@ -14,6 +14,8 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 
 ## [Unreleased]
 
+## [0.91.0] - 2026-12-10
+
 ### Security
 - Stricter checks on the addresses Javi uses to reach its payment and messaging providers. Nothing changes for you.
   - SR: Strože provere adresa preko kojih Javi komunicira sa servisima za plaćanje i poruke. Za vas se ništa ne menja.
@@ -216,7 +218,8 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 - Sign-in locks after too many failed attempts. Secrets no longer appear in links or logs.
   - SR: Prijava se zaključava posle previše neuspešnih pokušaja. Tajni podaci se više ne pojavljuju u linkovima ni u logovima.
 
-[Unreleased]: https://github.com/alxndr-bnd/javi/compare/v0.90.0...HEAD
+[Unreleased]: https://github.com/alxndr-bnd/javi/compare/v0.91.0...HEAD
+[0.91.0]: https://github.com/alxndr-bnd/javi/compare/v0.90.0...v0.91.0
 [0.90.0]: https://github.com/alxndr-bnd/javi/compare/v0.89.0...v0.90.0
 [0.89.0]: https://github.com/alxndr-bnd/javi/compare/v0.88.0...v0.89.0
 [0.88.0]: https://github.com/alxndr-bnd/javi/compare/v0.87.0...v0.88.0
