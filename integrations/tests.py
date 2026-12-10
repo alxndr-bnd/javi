@@ -605,3 +605,27 @@ def test_routes_connection_error_log_has_no_url(caplog):
         assert provider.route_duration_seconds((1, 2), (3, 4)) is None
     assert "Routes request failed: ConnectionError" in caplog.text
     assert "AIzaKEY" not in caplog.text
+
+
+# Aikido SAST (SSRF): the Infobip API key only goes to an https origin.
+@pytest.mark.parametrize(
+    "base_url",
+    [
+        "http://x.api.infobip.com",
+        "file:///etc/passwd",
+        "https://user@x.api.infobip.com",
+        "https://x.api.infobip.com/other/path",
+        "https://x.api.infobip.com/?q=1",
+        "x.api.infobip.com",
+    ],
+)
+def test_infobip_refuses_a_base_url_that_is_not_an_https_origin(base_url):
+    with pytest.raises(ValueError, match="https origin"):
+        InfobipProvider(base_url=base_url, api_key="k", sender="S", channel="sms")
+
+
+def test_infobip_keeps_an_https_origin():
+    provider = InfobipProvider(
+        base_url="https://m9dw19.api.infobip.com/", api_key="k", sender="S", channel="sms"
+    )
+    assert provider.base_url == "https://m9dw19.api.infobip.com"

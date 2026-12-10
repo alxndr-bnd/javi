@@ -14,6 +14,10 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 
 ## [Unreleased]
 
+### Security
+- Stricter checks on the addresses Javi uses to reach its payment and messaging providers. Nothing changes for you.
+  - SR: Strože provere adresa preko kojih Javi komunicira sa servisima za plaćanje i poruke. Za vas se ništa ne menja.
+
 ## [0.90.0] - 2026-12-06
 
 ### Security

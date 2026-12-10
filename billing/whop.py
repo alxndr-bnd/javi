@@ -16,6 +16,7 @@ import base64
 import hashlib
 import hmac
 import logging
+import re
 import sys
 import time
 from datetime import UTC, datetime, timedelta
@@ -137,6 +138,9 @@ def _error_detail(response) -> str:
     return str(error.get("message") or error.get("code") or "")[:300]
 
 
+_API_PATH_RE = re.compile(r"/[A-Za-z0-9_\-/]*")
+
+
 def api_request(
     method: str,
     path: str,
@@ -147,6 +151,10 @@ def api_request(
     timeout: float | None = None,
 ) -> dict:
     """Call the Whop API and return the decoded JSON body. Raises WhopError."""
+    # The path joins the fixed Whop origin; ids in it must not reach another host or path
+    # (Aikido SAST, SSRF): letters, digits, _ - / only.
+    if not _API_PATH_RE.fullmatch(path or ""):
+        raise WhopError(f"Whop {method}: refused path {path[:80]!r}")
     key = api_key()
     if not key:
         raise WhopError("WHOP_API_KEY is not set")

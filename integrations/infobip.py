@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import logging
+from urllib.parse import urlsplit
 
 import requests
 from django.conf import settings
@@ -21,6 +22,28 @@ from .base import MessagingProvider, SendResult
 logger = logging.getLogger(__name__)
 
 DEFAULT_TIMEOUT = 5  # секунд
+
+
+def _checked_base_url(value: str) -> str:
+    """The Infobip origin, or ValueError: https, a host, no user, path, query or fragment.
+
+    The API key goes in a header to this origin, so it must not be a file://, http:// or
+    user@host address, nor carry a path that changes the endpoint (Aikido SAST, SSRF).
+    """
+    parts = urlsplit((value or "").strip().rstrip("/"))
+    if (
+        parts.scheme != "https"
+        or not parts.hostname
+        or parts.username
+        or parts.password
+        or parts.path
+        or parts.query
+        or parts.fragment
+    ):
+        raise ValueError(
+            "INFOBIP_BASE_URL must be an https origin like https://xxxx.api.infobip.com"
+        )
+    return f"https://{parts.netloc}"
 
 
 class _InfobipTransport:
@@ -37,7 +60,7 @@ class _InfobipTransport:
         sender: str | None = None,
         timeout: int = DEFAULT_TIMEOUT,
     ) -> None:
-        self.base_url = (base_url or settings.INFOBIP_BASE_URL).rstrip("/")
+        self.base_url = _checked_base_url(base_url or settings.INFOBIP_BASE_URL)
         key = api_key if api_key is not None else settings.INFOBIP_API_KEY
         self.api_key = key.strip()  # ключ идёт в Authorization-заголовок — \n его сломает
         self.sender = sender or settings.INFOBIP_SENDER

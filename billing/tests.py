@@ -534,3 +534,12 @@ def test_profile_billing_block_in_serbian(client, on):
     html = client.get(reverse("deliveries:profile")).content.decode()
     assert "Besplatni probni period" in html and "još 28 dana" in html
     assert "Pretplati se — 30 € / mesečno" in html
+
+
+# Aikido SAST (SSRF): a path that could leave the fixed Whop API path is refused.
+@pytest.mark.parametrize(
+    "path", ["", "memberships", "/p?x=1", "/../admin", "http://evil.example", "/a b"]
+)
+def test_whop_api_request_refuses_a_path_outside_the_api(path):
+    with pytest.raises(whop.WhopError, match="refused path"):
+        whop.api_request("GET", path)
