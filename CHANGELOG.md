@@ -14,6 +14,8 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 
 ## [Unreleased]
 
+## [0.92.0] - 2026-12-22
+
 ### Security
 - Security update: a newer version of the library Javi uses for web requests. It closes known security issues. Nothing changes for you.
   - SR: Bezbednosno ažuriranje: nova verzija biblioteke koju Javi koristi za veb-zahteve. Time su zatvorene poznate bezbednosne ranjivosti. Za vas se ništa ne menja.
@@ -222,7 +224,8 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 - Sign-in locks after too many failed attempts. Secrets no longer appear in links or logs.
   - SR: Prijava se zaključava posle previše neuspešnih pokušaja. Tajni podaci se više ne pojavljuju u linkovima ni u logovima.
 
-[Unreleased]: https://github.com/alxndr-bnd/javi/compare/v0.91.0...HEAD
+[Unreleased]: https://github.com/alxndr-bnd/javi/compare/v0.92.0...HEAD
+[0.92.0]: https://github.com/alxndr-bnd/javi/compare/v0.91.0...v0.92.0
 [0.91.0]: https://github.com/alxndr-bnd/javi/compare/v0.90.0...v0.91.0
 [0.90.0]: https://github.com/alxndr-bnd/javi/compare/v0.89.0...v0.90.0
 [0.89.0]: https://github.com/alxndr-bnd/javi/compare/v0.88.0...v0.89.0
