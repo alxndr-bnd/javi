@@ -14,6 +14,8 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 
 ## [Unreleased]
 
+## [0.93.0] - 2026-12-24
+
 ### Security
 - Security update: a newer version of the library Javi uses to talk to Google Cloud services. It closes known security issues. Nothing changes for you.
   - SR: Bezbednosno ažuriranje: nova verzija biblioteke koju Javi koristi za komunikaciju sa Google Cloud servisima. Time su zatvorene poznate bezbednosne ranjivosti. Za vas se ništa ne menja.
@@ -228,7 +230,8 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 - Sign-in locks after too many failed attempts. Secrets no longer appear in links or logs.
   - SR: Prijava se zaključava posle previše neuspešnih pokušaja. Tajni podaci se više ne pojavljuju u linkovima ni u logovima.
 
-[Unreleased]: https://github.com/alxndr-bnd/javi/compare/v0.92.0...HEAD
+[Unreleased]: https://github.com/alxndr-bnd/javi/compare/v0.93.0...HEAD
+[0.93.0]: https://github.com/alxndr-bnd/javi/compare/v0.92.0...v0.93.0
 [0.92.0]: https://github.com/alxndr-bnd/javi/compare/v0.91.0...v0.92.0
 [0.91.0]: https://github.com/alxndr-bnd/javi/compare/v0.90.0...v0.91.0
 [0.90.0]: https://github.com/alxndr-bnd/javi/compare/v0.89.0...v0.90.0
