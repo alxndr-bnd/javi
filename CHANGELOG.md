@@ -14,6 +14,10 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 
 ## [Unreleased]
 
+### Security
+- Security update: a newer version of the library Javi uses to talk to Google Cloud services. It closes known security issues. Nothing changes for you.
+  - SR: Bezbednosno ažuriranje: nova verzija biblioteke koju Javi koristi za komunikaciju sa Google Cloud servisima. Time su zatvorene poznate bezbednosne ranjivosti. Za vas se ništa ne menja.
+
 ## [0.92.0] - 2026-12-22
 
 ### Security
