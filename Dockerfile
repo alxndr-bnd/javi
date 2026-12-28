@@ -3,14 +3,14 @@
 # The single source of the uv version: CI (ci.yaml) reads it from this line (SERBITO-294).
 # Build-time only: the sync step bind-mounts the binary, the runtime image has no uv
 # (Aikido flagged its Rust crates, SERBITO-387).
-FROM ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 # ---- Stage 1: Django + gunicorn (Javi MVP) ----
 # Лендинг Этапа 0 остаётся в образе (landing/) и отдаётся WhiteNoise на /.
 # Base pinned by tag + multi-arch index digest (SERBITO-294): a re-pushed 3.14-slim can't
 # change prod without a commit; Dependabot (docker) bumps the digest. Python minor must match
 # .python-version (CI's interpreter) — config/test_dockerfile.py checks it.
-FROM python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
