@@ -141,5 +141,5 @@ def test_privacy_link_matches_other_footer_links(lang):
     links, rules, _ = PAGES[lang]
     footer = [chain for href, chain in links if any(n[0] == "footer" for n in chain)]
     colours = {_winning("color", chain, rules) for chain in footer}
-    assert len(footer) == 5
+    assert len(footer) == 6
     assert len(colours) == 1
