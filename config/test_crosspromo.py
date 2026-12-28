@@ -23,6 +23,13 @@ PRODUCTS = [
     "https://poker.serbito.rs/",
     "https://serbito.rs/",
 ]
+# The auto electrician's page in the landing language. A clean URL, no UTM: the site reads
+# none, and Google should find its canonical page.
+AUTO = {
+    "sr": "https://autoelektricar.serbito.rs/",
+    "en": "https://autoelektricar.serbito.rs/en",
+    "ru": "https://autoelektricar.serbito.rs/ru",
+}
 MADE_BY = "https://www.linkedin.com/company/nohandoff/"
 LANGS = list(LANDING_PAGES)
 # The block's heading and descriptions in each page's own language.
@@ -32,6 +39,7 @@ TEXTS = {
         "Besplatan GTD menadžer zadataka sa Telegram botom",
         "Besplatan planning poker za scrum timove, bez registracije",
         "Mali oglasi u Srbiji",
+        "Dijagnostika automobila i autoelektrika u Novom Sadu",
         "Napravio",
     ],
     "en": [
@@ -39,6 +47,7 @@ TEXTS = {
         "Free GTD task manager with a Telegram bot",
         "Free planning poker for scrum teams, no sign-up",
         "Classifieds in Serbia",
+        "Car diagnostics and auto electrician in Novi Sad",
         "Made by",
     ],
     "ru": [
@@ -46,6 +55,7 @@ TEXTS = {
         "Бесплатный GTD-менеджер задач с Telegram-ботом",
         "Бесплатный planning poker для scrum-команд, без регистрации",
         "Объявления в Сербии",
+        "Диагностика машин и автоэлектрик в Нови-Саде",
         "Сделано в",
     ],
 }
@@ -99,13 +109,13 @@ def _landing(client, lang):
 @pytest.mark.parametrize("lang", LANGS)
 def test_landing_has_crosspromo_with_utm(client, lang):
     _, page = _landing(client, lang)
-    assert page.promo_links == [p + UTM for p in PRODUCTS] + [MADE_BY]
+    assert page.promo_links == [p + UTM for p in PRODUCTS] + [AUTO[lang], MADE_BY]
 
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_crosspromo_in_the_page_language(client, lang):
     _, page = _landing(client, lang)
-    names = ["Serbito GTD", "Planning Poker", "Serbito", "No Handoff"]
+    names = ["Serbito GTD", "Planning Poker", "Serbito", "Autoelektričar", "No Handoff"]
     assert [t for t in page.promo_text if t not in names] == TEXTS[lang]
 
 
@@ -151,6 +161,6 @@ def test_no_crosspromo_outside_landing(client, path):
     assert resp.status_code == 200
     body = resp.content.decode()
     assert "crosspromo" not in body
-    for product in PRODUCTS:
+    for product in [*PRODUCTS, AUTO["sr"]]:
         assert product not in body
     assert MADE_BY not in body

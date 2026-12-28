@@ -14,6 +14,10 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 
 ## [Unreleased]
 
+### Added
+- The "Other projects" list on the main page has a new link: Autoelektričar, car diagnostics and an auto electrician in Novi Sad.
+  - SR: Lista „Drugi projekti“ na početnoj strani ima novi link: Autoelektričar, dijagnostika automobila i autoelektrika u Novom Sadu.
+
 ## [0.93.0] - 2026-12-24
 
 ### Security
