@@ -23,13 +23,10 @@ PRODUCTS = [
     "https://poker.serbito.rs/",
     "https://serbito.rs/",
 ]
-# The auto electrician's page in the landing language. A clean URL, no UTM: the site reads
-# none, and Google should find its canonical page.
-AUTO = {
-    "sr": "https://autoelektricar.serbito.rs/",
-    "en": "https://autoelektricar.serbito.rs/en",
-    "ru": "https://autoelektricar.serbito.rs/ru",
-}
+# These sites have a page per landing language. Clean URLs, no UTM: the sites read none, and
+# Google should find their canonical pages.
+LOCALIZED = ["https://autoelektricar.serbito.rs/", "https://booking.serbito.rs/"]
+LOCALIZED_PATHS = {"sr": "", "en": "en", "ru": "ru"}
 MADE_BY = "https://www.linkedin.com/company/nohandoff/"
 LANGS = list(LANDING_PAGES)
 # The block's heading and descriptions in each page's own language.
@@ -40,6 +37,7 @@ TEXTS = {
         "Besplatan planning poker za scrum timove, bez registracije",
         "Mali oglasi u Srbiji",
         "Dijagnostika automobila i autoelektrika u Novom Sadu",
+        "Online zakazivanje termina za mali biznis",
         "Napravio",
     ],
     "en": [
@@ -48,6 +46,7 @@ TEXTS = {
         "Free planning poker for scrum teams, no sign-up",
         "Classifieds in Serbia",
         "Car diagnostics and auto electrician in Novi Sad",
+        "Online booking for small businesses",
         "Made by",
     ],
     "ru": [
@@ -56,6 +55,7 @@ TEXTS = {
         "Бесплатный planning poker для scrum-команд, без регистрации",
         "Объявления в Сербии",
         "Диагностика машин и автоэлектрик в Нови-Саде",
+        "Онлайн-запись клиентов для малого бизнеса",
         "Сделано в",
     ],
 }
@@ -109,13 +109,24 @@ def _landing(client, lang):
 @pytest.mark.parametrize("lang", LANGS)
 def test_landing_has_crosspromo_with_utm(client, lang):
     _, page = _landing(client, lang)
-    assert page.promo_links == [p + UTM for p in PRODUCTS] + [AUTO[lang], MADE_BY]
+    assert page.promo_links == [
+        *(p + UTM for p in PRODUCTS),
+        *(site + LOCALIZED_PATHS[lang] for site in LOCALIZED),
+        MADE_BY,
+    ]
 
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_crosspromo_in_the_page_language(client, lang):
     _, page = _landing(client, lang)
-    names = ["Serbito GTD", "Planning Poker", "Serbito", "Autoelektričar", "No Handoff"]
+    names = [
+        "Serbito GTD",
+        "Planning Poker",
+        "Serbito",
+        "Autoelektričar",
+        "Serbito Booking",
+        "No Handoff",
+    ]
     assert [t for t in page.promo_text if t not in names] == TEXTS[lang]
 
 
@@ -161,6 +172,6 @@ def test_no_crosspromo_outside_landing(client, path):
     assert resp.status_code == 200
     body = resp.content.decode()
     assert "crosspromo" not in body
-    for product in [*PRODUCTS, AUTO["sr"]]:
+    for product in [*PRODUCTS, *LOCALIZED]:
         assert product not in body
     assert MADE_BY not in body

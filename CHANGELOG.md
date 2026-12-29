@@ -14,6 +14,10 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 
 ## [Unreleased]
 
+### Added
+- The "Other projects" list on the main page has a new link: Serbito Booking, online booking for small businesses.
+  - SR: Lista „Drugi projekti“ na početnoj strani ima novi link: Serbito Booking, online zakazivanje termina za mali biznis.
+
 ## [0.94.0] - 2026-12-28
 
 ### Added
