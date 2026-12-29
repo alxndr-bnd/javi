@@ -14,7 +14,7 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 
 ## [Unreleased]
 
-## [0.95.0] - 2026-12-29
+## [0.95.0] - 2026-12-30
 
 ### Added
 - The "Other projects" list on the main page has a new link: Serbito Booking, online booking for small businesses.
