@@ -14,6 +14,8 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 
 ## [Unreleased]
 
+## [0.95.0] - 2026-12-29
+
 ### Added
 - The "Other projects" list on the main page has a new link: Serbito Booking, online booking for small businesses.
   - SR: Lista „Drugi projekti“ na početnoj strani ima novi link: Serbito Booking, online zakazivanje termina za mali biznis.
@@ -240,7 +242,8 @@ tags `vX.Y.Z`. Every entry has an English line and its Serbian (Latin script) tr
 - Sign-in locks after too many failed attempts. Secrets no longer appear in links or logs.
   - SR: Prijava se zaključava posle previše neuspešnih pokušaja. Tajni podaci se više ne pojavljuju u linkovima ni u logovima.
 
-[Unreleased]: https://github.com/alxndr-bnd/javi/compare/v0.94.0...HEAD
+[Unreleased]: https://github.com/alxndr-bnd/javi/compare/v0.95.0...HEAD
+[0.95.0]: https://github.com/alxndr-bnd/javi/compare/v0.94.0...v0.95.0
 [0.94.0]: https://github.com/alxndr-bnd/javi/compare/v0.93.0...v0.94.0
 [0.93.0]: https://github.com/alxndr-bnd/javi/compare/v0.92.0...v0.93.0
 [0.92.0]: https://github.com/alxndr-bnd/javi/compare/v0.91.0...v0.92.0
